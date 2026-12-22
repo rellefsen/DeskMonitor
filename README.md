@@ -19,6 +19,7 @@ Schema: [docs/mqtt-schema.md](docs/mqtt-schema.md)
 | `firmware/weather-node/` | PlatformIO Arduino firmware for the continuously powered FireBeetle 2 ESP32-C6 |
 | `firmware/desk-display/` | PlatformIO Arduino firmware for the ESP32-2424S012C_I (LovyanGFX + LVGL) |
 | `docs/mqtt-schema.md` | JSON contract for `k8s/summary`, `weather/outdoor`, and `msh/#` |
+| `hardware/printables/` | STL, OpenSCAD, and the printer handoff for the desk stand, Stevenson screen, and shed mount |
 
 ## Credentials
 
@@ -52,6 +53,8 @@ PLATFORMIO_BUILD_FLAGS='-DPRESSURE_SENSOR_BMP390=1' pio run
 The FireBeetle stays powered in the shed. The SHT41 and pressure sensor sit
 outside in the Stevenson screen on the I2C cable (SDA GPIO19, SCL GPIO20).
 The node stays awake and publishes `weather/outdoor` every 30 seconds.
+Printable files and the maker handoff are in
+[hardware/printables/HANDOFF.md](hardware/printables/HANDOFF.md).
 
 Desk display (ESP32-2424S012C_I). The firmware uses the `huge_app.csv` partition
 table so LovyanGFX and LVGL fit in the 4 MB flash. Hold BOOT, tap RESET, then

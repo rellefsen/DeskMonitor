@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640">
+  <rect width="100%" height="100%" fill="#f7f4ee"/>
+  <text x="24" y="36" font-family="sans-serif" font-size="22" fill="#222">Desk stand — ESP32-2424S012C_I</text>
+  <text x="24" y="58" font-family="sans-serif" font-size="13" fill="#555">Dimensions in millimetres. Bed assumption 220 x 220.</text>
+  
+  <rect x="80" y="420" width="320" height="28" fill="#cfd6de" stroke="#333"/>
+  <polygon points="150,420 170,200 400,200 380,420" fill="#d9e2ea" stroke="#333"/>
+  <circle cx="275" cy="310" r="90" fill="none" stroke="#1d4e89" stroke-width="10"/>
+  <circle cx="275" cy="310" r="69" fill="none" stroke="#1d4e89" stroke-width="2"/>
+  
+  <line x1="80" y1="470" x2="400" y2="470" stroke="#333" stroke-width="1"/>
+  <line x1="80" y1="465" x2="80" y2="475" stroke="#333"/>
+  <line x1="400" y1="465" x2="400" y2="475" stroke="#333"/>
+  <text x="240.0" y="462" text-anchor="middle" font-family="sans-serif" font-size="13">80 foot width</text>
+
+  
+  <line x1="430" y1="200" x2="430" y2="448" stroke="#333" stroke-width="1"/>
+  <line x1="425" y1="200" x2="435" y2="200" stroke="#333"/>
+  <line x1="425" y1="448" x2="435" y2="448" stroke="#333"/>
+  <text x="438" y="324.0" font-family="sans-serif" font-size="13">about 62 overall height</text>
+
+  
+  <line x1="185" y1="180" x2="365" y2="180" stroke="#333" stroke-width="1"/>
+  <line x1="185" y1="175" x2="185" y2="185" stroke="#333"/>
+  <line x1="365" y1="175" x2="365" y2="185" stroke="#333"/>
+  <text x="275.0" y="172" text-anchor="middle" font-family="sans-serif" font-size="13">44.6 cradle OD</text>
+
+  <text x="80" y="520" font-family="sans-serif" font-size="14">Tilt 20 deg from vertical. Pocket Ø37.8 x 10.6 deep. Front opening Ø34.6.</text>
+  <text x="80" y="542" font-family="sans-serif" font-size="14">USB-C notch 14.6 wide at the bottom. Rear ring window Ø28 for BOOT / RESET.</text>
+  <text x="80" y="564" font-family="sans-serif" font-size="14">Confirm bare-board size 37.0 x 38.5 and stack height about 9.5 before printing.</text>
+
+</svg>
