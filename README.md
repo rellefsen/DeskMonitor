@@ -49,10 +49,11 @@ BMP390 instead of BME280:
 PLATFORMIO_BUILD_FLAGS='-DPRESSURE_SENSOR_BMP390=1' pio run
 ```
 
-3.7 V LiPo battery curve instead of the default LiFePO4 curve:
+LiFePO4 battery curve instead of the default 3.7 V LiPo curve. LiFePO4 needs a
+charge path other than the FireBeetle stock CN3165 4.2 V charger:
 
 ```bash
-PLATFORMIO_BUILD_FLAGS='-DBATTERY_CHEMISTRY=BATTERY_LIPO' pio run
+PLATFORMIO_BUILD_FLAGS='-DBATTERY_CHEMISTRY=BATTERY_LIFEPO4' pio run
 ```
 
 Desk display (ESP32-2424S012C_I). The firmware uses the `huge_app.csv` partition
@@ -84,5 +85,5 @@ The Meshtastic home node needs MQTT enabled, **JSON enabled**, and topic prefix
 - Desk display pin map: GC9A01 SCLK=6 MOSI=7 DC=2 CS=10 BL=3; CST816D SDA=4 SCL=5 INT=0 RST=1. Some 2424S012 revisions differ.
 - Weather I2C: SDA=GPIO19, SCL=GPIO20. Battery ADC is the onboard divider on GPIO0.
 - Pressure sensor default is BME280 at 0x76/0x77. SHT41 is 0x44.
-- Battery chemistry default in firmware is LiFePO4 (voltage-to-percent only). The FireBeetle CN3165 charger is a 4.2 V Li-ion/LiPo charger and is not safe for LiFePO4 unless the charge path is changed. Confirm the cell you will actually install.
+- Battery chemistry default in firmware is 3.7 V LiPo, matching the FireBeetle stock CN3165 4.2 V charger. LiFePO4 remains a compile-time option and needs a different charge path; the stock CN3165 is not safe for LiFePO4.
 - Broker host/port in `secrets.h` must match the LAN MQTT broker from the Kubernetes project (NodePort vs LoadBalancer).

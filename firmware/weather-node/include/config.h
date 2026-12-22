@@ -34,6 +34,9 @@ static const char *NTP_SERVER = "pool.ntp.org";
 
 #define BATTERY_LIPO 1
 #define BATTERY_LIFEPO4 2
+// Default matches the FireBeetle stock CN3165 4.2 V charger and a 3.7 V LiPo.
+// LiFePO4 needs a different charge path; select it only with a suitable charger:
+//   -DBATTERY_CHEMISTRY=BATTERY_LIFEPO4
 #ifndef BATTERY_CHEMISTRY
-#define BATTERY_CHEMISTRY BATTERY_LIFEPO4
+#define BATTERY_CHEMISTRY BATTERY_LIPO
 #endif

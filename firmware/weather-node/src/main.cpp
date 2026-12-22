@@ -31,19 +31,20 @@ struct BatteryPoint {
   int pct;
 };
 
-#if BATTERY_CHEMISTRY == BATTERY_LIPO
-// Resting 3.7 V LiPo / Li-ion curve.
-static const BatteryPoint kBatteryCurve[] = {
-    {4.20f, 100}, {4.06f, 90}, {3.98f, 80}, {3.92f, 70}, {3.87f, 60},
-    {3.82f, 50},  {3.79f, 40}, {3.75f, 30}, {3.70f, 20}, {3.60f, 10},
-    {3.40f, 5},   {3.20f, 0},
-};
-#else
+#if BATTERY_CHEMISTRY == BATTERY_LIFEPO4
 // Resting LiFePO4 curve. Flat mid-band around 3.2–3.3 V.
+// Compile-time option only: LiFePO4 needs a charger other than the stock CN3165.
 static const BatteryPoint kBatteryCurve[] = {
     {3.40f, 100}, {3.35f, 90}, {3.32f, 80}, {3.30f, 70}, {3.28f, 60},
     {3.26f, 50},  {3.24f, 40}, {3.22f, 30}, {3.20f, 20}, {3.10f, 10},
     {3.00f, 5},   {2.80f, 0},
+};
+#else
+// Default: resting 3.7 V LiPo / Li-ion curve for the stock CN3165 4.2 V charger.
+static const BatteryPoint kBatteryCurve[] = {
+    {4.20f, 100}, {4.06f, 90}, {3.98f, 80}, {3.92f, 70}, {3.87f, 60},
+    {3.82f, 50},  {3.79f, 40}, {3.75f, 30}, {3.70f, 20}, {3.60f, 10},
+    {3.40f, 5},   {3.20f, 0},
 };
 #endif
 
