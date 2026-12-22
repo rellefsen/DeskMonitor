@@ -1,0 +1,11 @@
+# PlatformIO
+.pio/
+.vscode/
+.idea/
+
+# Local credentials (copy from secrets.example.h)
+firmware/**/include/secrets.h
+
+# Python
+__pycache__/
+*.pyc
