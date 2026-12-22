@@ -61,8 +61,8 @@ without a new message.
 
 ## `weather/outdoor`
 
-Published by the weather node after each wake. BME280 humidity is ignored; SHT41
-is the temperature and humidity source.
+Published by the continuously powered weather node every 30 seconds. BME280
+humidity is ignored; SHT41 is the temperature and humidity source.
 
 ```json
 {
@@ -70,8 +70,6 @@ is the temperature and humidity source.
   "temp_c": 0.0,
   "rh_pct": 0.0,
   "pressure_hpa": 0.0,
-  "battery_v": 0.0,
-  "battery_pct": 0,
   "heater": false
 }
 ```
@@ -82,11 +80,9 @@ is the temperature and humidity source.
 | `temp_c` | number | SHT41 temperature in °C after any heater cooldown. |
 | `rh_pct` | number | SHT41 relative humidity, 0–100. |
 | `pressure_hpa` | number | Barometric pressure from BME280 (default) or BMP390. |
-| `battery_v` | number | Pack voltage at the FireBeetle battery connector. |
-| `battery_pct` | integer | 0–100 from the selected chemistry curve. |
 | `heater` | boolean | `true` if this sample ran an SHT41 heater cycle. |
 
-The display treats the payload as stale after 20 minutes without a new message.
+The display treats the payload as stale after 3 minutes without a new message.
 
 ## `msh/#` (Meshtastic JSON)
 

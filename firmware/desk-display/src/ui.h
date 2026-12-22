@@ -26,8 +26,6 @@ struct WeatherOutdoor {
   float temp_c;
   float rh_pct;
   float pressure_hpa;
-  float battery_v;
-  int battery_pct;
   bool heater;
 };
 

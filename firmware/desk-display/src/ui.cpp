@@ -147,7 +147,7 @@ static void buildWeather(lv_obj_t *tile) {
 
   wxBattLabel = lv_label_create(tile);
   styleValue(wxBattLabel, &lv_font_montserrat_14);
-  lv_label_set_text(wxBattLabel, "battery --%");
+  lv_label_set_text(wxBattLabel, "heater idle");
   lv_obj_align(wxBattLabel, LV_ALIGN_BOTTOM_MID, 0, -42);
 
   wxStatus = lv_label_create(tile);
@@ -289,10 +289,8 @@ void uiApplyWeather(const WeatherOutdoor &data) {
   lv_label_set_text_fmt(wxTempLabel, "%.1f C", data.temp_c);
   lv_label_set_text_fmt(wxMetaLabel, "RH %.0f%%   %.0f hPa", data.rh_pct,
                         data.pressure_hpa);
-  lv_label_set_text_fmt(wxBattLabel, "battery %d%%  %.2f V%s", data.battery_pct,
-                        data.battery_v, data.heater ? "  heater" : "");
-  lv_obj_set_style_text_color(
-      wxBattLabel, data.battery_pct < 20 ? colBad() : colFg(), 0);
+  lv_label_set_text(wxBattLabel, data.heater ? "heater on" : "heater idle");
+  lv_obj_set_style_text_color(wxBattLabel, data.heater ? colWarn() : colFg(), 0);
   if (stale && wifiOk && mqttOk) {
     lv_label_set_text(wxStatus, "stale");
   } else {

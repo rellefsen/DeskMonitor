@@ -161,8 +161,6 @@ static void handleWeather(const char *payload, unsigned int len) {
   weather.temp_c = doc["temp_c"] | 0.0f;
   weather.rh_pct = doc["rh_pct"] | 0.0f;
   weather.pressure_hpa = doc["pressure_hpa"] | 0.0f;
-  weather.battery_v = doc["battery_v"] | 0.0f;
-  weather.battery_pct = doc["battery_pct"] | 0;
   weather.heater = doc["heater"] | false;
   uiApplyWeather(weather);
 }

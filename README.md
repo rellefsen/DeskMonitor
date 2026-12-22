@@ -16,7 +16,7 @@ Schema: [docs/mqtt-schema.md](docs/mqtt-schema.md)
 
 | Path | Contents |
 | --- | --- |
-| `firmware/weather-node/` | PlatformIO Arduino firmware for the FireBeetle 2 ESP32-C6 |
+| `firmware/weather-node/` | PlatformIO Arduino firmware for the continuously powered FireBeetle 2 ESP32-C6 |
 | `firmware/desk-display/` | PlatformIO Arduino firmware for the ESP32-2424S012C_I (LovyanGFX + LVGL) |
 | `docs/mqtt-schema.md` | JSON contract for `k8s/summary`, `weather/outdoor`, and `msh/#` |
 
@@ -49,12 +49,9 @@ BMP390 instead of BME280:
 PLATFORMIO_BUILD_FLAGS='-DPRESSURE_SENSOR_BMP390=1' pio run
 ```
 
-LiFePO4 battery curve instead of the default 3.7 V LiPo curve. LiFePO4 needs a
-charge path other than the FireBeetle stock CN3165 4.2 V charger:
-
-```bash
-PLATFORMIO_BUILD_FLAGS='-DBATTERY_CHEMISTRY=BATTERY_LIFEPO4' pio run
-```
+The FireBeetle stays powered in the shed. The SHT41 and pressure sensor sit
+outside in the Stevenson screen on the I2C cable (SDA GPIO19, SCL GPIO20).
+The node stays awake and publishes `weather/outdoor` every 30 seconds.
 
 Desk display (ESP32-2424S012C_I). The firmware uses the `huge_app.csv` partition
 table so LovyanGFX and LVGL fit in the 4 MB flash. Hold BOOT, tap RESET, then
@@ -74,7 +71,7 @@ Swipe left or right on the round panel to change dashboards.
 | Topic | Payload |
 | --- | --- |
 | `k8s/summary` | Cluster CPU, RAM, pod health, node alerts. Display consumes; this repo does not publish. |
-| `weather/outdoor` | Retained weather JSON from the outdoor node, every 8 minutes. |
+| `weather/outdoor` | Retained weather JSON from the shed node, every 30 seconds. |
 | `msh/#` | Meshtastic JSON from the home gateway. Enable JSON and set topic prefix `msh`. |
 
 The Meshtastic home node needs MQTT enabled, **JSON enabled**, and topic prefix
@@ -83,7 +80,7 @@ The Meshtastic home node needs MQTT enabled, **JSON enabled**, and topic prefix
 ## Hardware assumptions to confirm
 
 - Desk display pin map: GC9A01 SCLK=6 MOSI=7 DC=2 CS=10 BL=3; CST816D SDA=4 SCL=5 INT=0 RST=1. Some 2424S012 revisions differ.
-- Weather I2C: SDA=GPIO19, SCL=GPIO20. Battery ADC is the onboard divider on GPIO0.
+- Weather I2C: SDA=GPIO19, SCL=GPIO20, 100 kHz, with the SHT41 and pressure sensor on the Stevenson-screen cable.
 - Pressure sensor default is BME280 at 0x76/0x77. SHT41 is 0x44.
-- Battery chemistry default in firmware is 3.7 V LiPo, matching the FireBeetle stock CN3165 4.2 V charger. LiFePO4 remains a compile-time option and needs a different charge path; the stock CN3165 is not safe for LiFePO4.
+- The FireBeetle is continuously powered in the shed. This firmware does not use solar charging, a battery, or deep sleep.
 - Broker host/port in `secrets.h` must match the LAN MQTT broker from the Kubernetes project (NodePort vs LoadBalancer).

@@ -29,6 +29,6 @@ static const uint16_t SCREEN_H = 240;
 static const uint32_t WIFI_RETRY_MS = 5000;
 static const uint32_t MQTT_RETRY_MS = 3000;
 static const uint32_t STALE_MS_K8S = 60000;
-static const uint32_t STALE_MS_WEATHER = 20UL * 60UL * 1000UL;
+static const uint32_t STALE_MS_WEATHER = 3UL * 60UL * 1000UL;
 static const uint32_t MESH_NODE_TTL_MS = 15UL * 60UL * 1000UL;
 static const int MESH_NODE_MAX = 32;
